@@ -2,7 +2,7 @@
 
 > **오픈을 앞둔(현재 공사 중) 독채 한옥 펜션의 공식 홈페이지 겸 예약·결제·운영 시스템**
 >
-> - **기간**: 2026.09.29 ~ 진행 중 (1인 개발)
+> - **기간**: 2026.09. ~ 진행 중 (1인 개발)
 > - **스택**: Next.js 16 (App Router) · React 19 · TypeScript · PostgreSQL · 토스페이먼츠
 > - **배포**: **[manbok-pension.vercel.app](https://manbok-pension.vercel.app)** (토스 **테스트 모드**로 운영 중 — 실제 결제되지 않습니다)
 
