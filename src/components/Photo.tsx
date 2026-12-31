@@ -17,7 +17,7 @@ export default function Photo({ label, src, className = "", sizes = "(max-width:
     );
   }
   return (
-    <div className={`flex items-center justify-center rounded-lg bg-gradient-to-br from-line to-[#c9b898] text-sm text-giwa/70 ${className}`}>
+    <div className={`flex items-center justify-center rounded-lg bg-gradient-to-br from-line to-[#c8c5bf] text-sm text-giwa/70 ${className}`}>
       {label} (사진 자리)
     </div>
   );

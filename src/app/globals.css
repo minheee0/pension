@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
+/* 사이트 색 (A안: 먹색 · 흰 한지). 실제 숙소의 짙은 원목·서까래와 흰 한지 창호·회벽에 맞춘 색.
+   이전 색: hanji #f6f0e4 · wood #6b4a2f · giwa #3f4447 · ink #2a2622 · line #dccfb8 */
 :root {
-  --hanji: #f6f0e4;  /* 한지 */
-  --wood: #6b4a2f;   /* 목재 */
-  --giwa: #3f4447;   /* 기와 */
-  --ink: #2a2622;
-  --line: #dccfb8;
+  --hanji: #f5f4f1;  /* 한지: 배경 (노란 기를 뺀 흰 한지색) */
+  --wood: #2e2723;   /* 목재: 버튼·제목·로고 (짙은 먹색 원목) */
+  --giwa: #4b4c4f;   /* 기와: 보조 글자·바닥글 */
+  --ink: #1d1b1a;    /* 본문 글자 */
+  --line: #dcd9d3;   /* 테두리·구분선 */
 }
 
 @theme inline {

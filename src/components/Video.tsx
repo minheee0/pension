@@ -19,7 +19,7 @@ export default function Video({ label, src, poster, className = "" }: {
     );
   }
   return (
-    <div className={`flex flex-col items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-line to-[#c9b898] text-sm text-giwa/70 ${className}`}>
+    <div className={`flex flex-col items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-line to-[#c8c5bf] text-sm text-giwa/70 ${className}`}>
       <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-hanji/70 text-lg text-giwa">▶</span>
       {label} (영상 자리)
     </div>
