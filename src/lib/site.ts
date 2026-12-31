@@ -3,7 +3,7 @@
 export const SITE = {
   name: "무원",
   tagline: "한옥 한 채, 오직 한 팀만을 위한 온전한 쉼",
-  region: "",                       // 비워 두면 홈 화면에 지역을 표시하지 않습니다
+  region: "남원",                   // 비워 두면 홈 화면에 지역을 표시하지 않습니다
   address: "(주소 입력 필요)",
   phone: "(전화번호 입력 필요)",
   checkIn: "16:00",
