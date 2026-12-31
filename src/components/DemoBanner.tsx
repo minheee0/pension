@@ -2,7 +2,7 @@
 export default function DemoBanner() {
   if (process.env.TOSS_CLIENT_KEY?.startsWith("live_")) return null;
   return (
-    <div className="bg-giwa px-5 py-2 text-center text-xs text-hanji">
+    <div className="border-b border-line bg-[#f1efeb] px-5 py-2 text-center text-xs text-giwa">
 <b>테스트 운영</b> 사이트입니다 · 결제는 테스트 모드라 실제로 청구되지 않습니다
     </div>
   );

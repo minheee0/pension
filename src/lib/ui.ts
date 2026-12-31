@@ -8,10 +8,11 @@
 type Variant = "primary" | "secondary";
 type Size = "xs" | "sm" | "md";
 
-const base = "inline-flex items-center justify-center gap-1 rounded font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+// 흰 비단 톤: 모서리를 거의 각지게(2px), 글자 간격을 살짝 넓혀 단정하게
+const base = "inline-flex items-center justify-center gap-1 rounded-[2px] font-medium tracking-[0.08em] transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 const variants: Record<Variant, string> = {
-  primary: "bg-wood text-hanji hover:bg-giwa",
-  secondary: "border border-wood text-wood hover:bg-wood/10",
+  primary: "bg-wood text-hanji hover:bg-ink/80",
+  secondary: "border border-wood text-wood hover:bg-wood hover:text-hanji",
 };
 const sizes: Record<Size, string> = {
   xs: "px-2.5 py-1 text-xs",

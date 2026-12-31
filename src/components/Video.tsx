@@ -12,14 +12,14 @@ export default function Video({ label, src, poster, className = "" }: {
   if (src) {
     return (
       <video controls playsInline preload="metadata" poster={poster} aria-label={label}
-        className={`w-full rounded-lg bg-ink object-cover ${className}`}>
+        className={`w-full rounded-sm bg-ink object-cover ${className}`}>
         <source src={src} type="video/mp4" />
         영상을 재생할 수 없는 브라우저입니다.
       </video>
     );
   }
   return (
-    <div className={`flex flex-col items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-line to-[#c8c5bf] text-sm text-giwa/70 ${className}`}>
+    <div className={`flex flex-col items-center justify-center gap-2 rounded-sm bg-gradient-to-br from-line to-[#c8c5bf] text-sm text-giwa/70 ${className}`}>
       <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-hanji/70 text-lg text-giwa">▶</span>
       {label} (영상 자리)
     </div>

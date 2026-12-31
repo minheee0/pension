@@ -67,7 +67,7 @@ export default function ReviewBox({ bookingNo, phone }: { bookingNo: string; pho
   }
   function startEdit(r: Review) { setRating(r.rating); setDetails(r.details); setContent(r.content); setEditing(true); setErr(null); }
 
-  const box = "rounded-lg border border-line bg-white p-5";
+  const box = "rounded-sm border border-line bg-white p-5";
   if (st.state === "loading" || st.state === "not_yet" || st.state === "unavailable") return null;
   if (st.state === "error") return <p className={`${box} text-sm text-giwa`}>{st.message}</p>;
   if (st.state === "expired") return <p className={`${box} text-sm text-giwa`}>후기 작성 기간({st.windowEndsAt}까지)이 지났습니다.</p>;
@@ -96,13 +96,13 @@ export default function ReviewBox({ bookingNo, phone }: { bookingNo: string; pho
   );
 
   if (st.state === "eligible") {
-    return <section className={box}><h2 className="font-serif text-2xl font-bold">후기 남기기</h2><p className="text-sm text-giwa">{st.windowEndsAt}까지 작성할 수 있습니다.</p>{form("create")}</section>;
+    return <section className={box}><h2 className="font-serif text-2xl font-normal">후기 남기기</h2><p className="text-sm text-giwa">{st.windowEndsAt}까지 작성할 수 있습니다.</p>{form("create")}</section>;
   }
   if (st.state !== "written") return null;
   const rv = st.review;
   return (
     <section className={box}>
-      <h2 className="font-serif text-2xl font-bold">내가 남긴 후기</h2>
+      <h2 className="font-serif text-2xl font-normal">내가 남긴 후기</h2>
       {editing ? form("update") : (
         <div className="mt-3 space-y-2">
           <div className="flex items-center gap-2"><Stars value={rv.rating} className="text-xl" />{rv.edited && <span className="text-xs text-giwa">(수정됨)</span>}

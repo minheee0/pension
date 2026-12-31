@@ -16,13 +16,13 @@ export default function SiteFooter() {
     line([["통신판매업", b.ecommerceNo], ["숙박업 등록", b.lodgingNo]]),
   ].filter(Boolean);
   return (
-    <footer className="mt-24 bg-giwa text-sm text-hanji/80">
+    <footer className="mt-24 border-t border-line text-sm text-giwa">
       <div className="mx-auto max-w-5xl space-y-1 px-5 py-10">
-        <p className="pb-2"><Logo tone="light" /></p>
+        <p className="pb-2"><Logo /></p>
         {lines.map((l) => <p key={l}>{l}</p>)}
         <p className="flex gap-4 pt-3 text-xs">
-          <Link href="/terms" className="inline-block py-2 underline underline-offset-2 hover:text-hanji">이용약관</Link>
-          <Link href="/privacy" className="inline-block py-2 font-bold text-hanji underline underline-offset-2">개인정보처리방침</Link>
+          <Link href="/terms" className="inline-block py-2 underline underline-offset-2 hover:text-ink">이용약관</Link>
+          <Link href="/privacy" className="inline-block py-2 font-bold text-ink underline underline-offset-2">개인정보처리방침</Link>
         </p>
       </div>
     </footer>

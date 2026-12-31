@@ -100,8 +100,8 @@ export default function LookupClient() {
   return (
     <div className="mt-8 space-y-6">
       {done && (
-        <div className="rounded-lg border border-line bg-white p-5">
-          <h2 className="font-serif text-2xl font-bold text-wood">예약이 취소되었습니다</h2>
+        <div className="rounded-sm border border-line bg-white p-5">
+          <h2 className="font-serif text-2xl font-normal text-wood">예약이 취소되었습니다</h2>
           {done.refund ? (
             <p className="mt-2">
               환불 금액 <b>{won(done.refund.amount)}</b>
@@ -112,9 +112,9 @@ export default function LookupClient() {
         </div>
       )}
 
-      <div className="rounded-lg border border-line bg-white p-5">
+      <div className="rounded-sm border border-line bg-white p-5">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-2xl font-bold">예약 정보</h2>
+          <h2 className="font-serif text-2xl font-normal">예약 정보</h2>
           <span className="rounded bg-line px-3 py-1 text-sm">{STATUS[b.status] ?? b.status}</span>
         </div>
         <dl className="mt-4 space-y-1 text-sm">
@@ -137,8 +137,8 @@ export default function LookupClient() {
       {view.payment?.virtualAccount && b.status === "pending_payment" && <AccountBox va={view.payment.virtualAccount} amount={view.payment.amount} />}
 
       {c.allowed ? (
-        <div className="rounded-lg border border-line bg-white p-5">
-          <h2 className="font-serif text-2xl font-bold">예약 취소</h2>
+        <div className="rounded-sm border border-line bg-white p-5">
+          <h2 className="font-serif text-2xl font-normal">예약 취소</h2>
           {p ? (
             <>
               <p className="mt-2 text-sm text-giwa">체크인 {p.daysBefore === 0 ? "당일" : `${p.daysBefore}일 전`} 취소 기준으로 계산한 환불 금액입니다.</p>
@@ -181,7 +181,7 @@ export default function LookupClient() {
           </button>
         </div>
       ) : (
-        !done && <p className="rounded-lg border border-line bg-white p-5 text-sm text-giwa">{c.reason}</p>
+        !done && <p className="rounded-sm border border-line bg-white p-5 text-sm text-giwa">{c.reason}</p>
       )}
 
       {(b.status === "confirmed" || b.status === "completed") && <ReviewBox bookingNo={b.bookingNo} phone={phoneDigits} />}

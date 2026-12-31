@@ -228,7 +228,7 @@ export default function ReserveFlow(props: {
     <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0 space-y-10">
         <section>
-          <h2 className="font-serif text-2xl font-bold">1. 날짜 선택</h2>
+          <h2 className="font-serif text-2xl font-normal">1. 날짜 선택</h2>
           <p className="mb-3 mt-1 text-sm text-giwa">
             {checkIn ? `체크인 ${fmtDate(checkIn)}${checkOut ? ` → 체크아웃 ${fmtDate(checkOut)} (${nightDates.length}박)` : " · 체크아웃 날짜를 선택하세요"}` : "체크인 날짜를 선택하세요"}
             {" "}· 체크인 {SITE.checkIn} / 체크아웃 {SITE.checkOut}
@@ -244,7 +244,7 @@ export default function ReserveFlow(props: {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl font-bold">2. 인원</h2>
+          <h2 className="font-serif text-2xl font-normal">2. 인원</h2>
           <div className="mt-3 flex items-center gap-4">
             <button type="button" aria-label="인원 줄이기" disabled={guests <= 1} onClick={() => setGuests(guests - 1)}
               className="h-10 w-10 rounded border border-line bg-white text-xl disabled:opacity-30">−</button>
@@ -259,12 +259,12 @@ export default function ReserveFlow(props: {
 
         {optionList.length > 0 && (
           <section>
-            <h2 className="font-serif text-2xl font-bold">3. 유료 옵션</h2>
+            <h2 className="font-serif text-2xl font-normal">3. 유료 옵션</h2>
             <div className="mt-3 space-y-3">
               {optionList.map((o) => {
                 const s = sel[o.id];
                 return (
-                  <div key={o.id} className="rounded-lg border border-line bg-white/60 p-4">
+                  <div key={o.id} className="rounded-sm border border-line bg-white/60 p-4">
                     <label className="flex items-start gap-3">
                       <input type="checkbox" className="mt-1.5" checked={!!s?.on} onChange={(e) => patch(o.id, { on: e.target.checked })} />
                       <span>
@@ -310,7 +310,7 @@ export default function ReserveFlow(props: {
         )}
 
         <section>
-          <h2 className="font-serif text-2xl font-bold">{optionList.length > 0 ? "4" : "3"}. 예약자 정보</h2>
+          <h2 className="font-serif text-2xl font-normal">{optionList.length > 0 ? "4" : "3"}. 예약자 정보</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label className="text-sm">이름 *<input className={inputCls} value={name} maxLength={50} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
             <div className="text-sm">
@@ -333,15 +333,15 @@ export default function ReserveFlow(props: {
 
         {policy && (
           <section>
-            <h2 className="font-serif text-2xl font-bold">{optionList.length > 0 ? "5" : "4"}. 취소·환불 규정</h2>
-            <div className="mt-3 rounded-lg border border-line bg-white/60 p-4"><RefundTable view={policy} /></div>
+            <h2 className="font-serif text-2xl font-normal">{optionList.length > 0 ? "5" : "4"}. 취소·환불 규정</h2>
+            <div className="mt-3 rounded-sm border border-line bg-white/60 p-4"><RefundTable view={policy} /></div>
           </section>
         )}
       </div>
 
       <aside id="summary" className="scroll-mt-32 md:sticky md:top-20 md:self-start">
-        <div className="rounded-lg border border-line bg-white p-5">
-          <h2 className="font-serif text-xl font-bold">요금 안내</h2>
+        <div className="rounded-sm border border-line bg-white p-5">
+          <h2 className="font-serif text-xl font-medium">요금 안내</h2>
           {!checkIn || !checkOut ? (
             <p className="mt-3 text-sm text-giwa">날짜를 선택하면 요금이 표시됩니다.</p>
           ) : quoteErr ? (
@@ -380,7 +380,7 @@ export default function ReserveFlow(props: {
             {q && checkIn && checkOut && !quoteErr ? (
               <>
                 <p className="text-xs text-giwa">{fmtDate(checkIn)} → {fmtDate(checkOut)} · {q.nightsCount}박 · {guests}명</p>
-                <p className="font-serif text-lg font-bold text-ink">{won(q.totalAmount)}</p>
+                <p className="font-serif text-lg font-medium text-ink">{won(q.totalAmount)}</p>
               </>
             ) : (
               <p className="text-sm text-giwa">{checkIn ? "체크아웃 날짜를 선택하세요" : "날짜를 선택하세요"}</p>
@@ -408,10 +408,10 @@ function HeldView({ held, onRestart }: { held: Held; onRestart: () => void }) {
   const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
 
   return (
-    <div className="mt-8 max-w-lg rounded-lg border border-line bg-white p-6">
+    <div className="mt-8 max-w-lg rounded-sm border border-line bg-white p-6">
       {left > 0 ? (
         <>
-          <h2 className="font-serif text-2xl font-bold text-wood">날짜를 확보했습니다</h2>
+          <h2 className="font-serif text-2xl font-normal text-wood">날짜를 확보했습니다</h2>
           <p className="mt-3">예약번호 <b className="tracking-wider">{held.bookingNo}</b></p>
           <p className="mt-1">결제 금액 <b>{won(held.payAmount)}</b></p>
           <p className="mt-1 text-giwa">남은 시간 <b className="text-red-800">{mm}:{ss}</b> · 이 시간 안에 결제를 마쳐야 예약이 확정됩니다.</p>
@@ -419,7 +419,7 @@ function HeldView({ held, onRestart }: { held: Held; onRestart: () => void }) {
         </>
       ) : (
         <>
-          <h2 className="font-serif text-2xl font-bold">임시 확보 시간이 끝났습니다</h2>
+          <h2 className="font-serif text-2xl font-normal">임시 확보 시간이 끝났습니다</h2>
           <p className="mt-2 text-giwa">날짜를 다시 선택해 주세요.</p>
           <button onClick={onRestart} className={`mt-5 ${button("primary", "md")}`}>다시 예약하기</button>
         </>

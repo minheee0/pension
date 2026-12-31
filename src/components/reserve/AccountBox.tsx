@@ -17,8 +17,8 @@ export default function AccountBox({ va, amount }: {
 }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="rounded-lg border-2 border-wood bg-white p-5">
-      <h3 className="font-serif text-xl font-bold text-wood">입금 안내</h3>
+    <div className="rounded-sm border-2 border-wood bg-white p-5">
+      <h3 className="font-serif text-xl font-medium text-wood">입금 안내</h3>
       <dl className="mt-3 space-y-1 text-sm">
         <div className="flex justify-between"><dt>입금 은행</dt><dd className="font-bold">{bankName(va.bankCode)}</dd></div>
         <div className="flex justify-between"><dt>계좌번호</dt>

@@ -12,7 +12,7 @@ export default async function PaySuccess({ searchParams }: { searchParams: Promi
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="font-serif text-4xl font-bold text-wood">결제 확인</h1>
+      <h1 className="font-serif text-4xl font-normal text-wood">결제 확인</h1>
       {paymentKey && orderId && Number.isInteger(amount) && amount > 0
         ? <ConfirmClient paymentKey={paymentKey} orderId={orderId} amount={amount} />
         : <p className="mt-8">잘못된 접근입니다. <Link href="/reserve" className={textLink}>예약 화면으로</Link></p>}

@@ -11,13 +11,13 @@ export default function Photo({ label, src, className = "", sizes = "(max-width:
   if (!src && !SHOW_PLACEHOLDERS) return null;   // 배포 사이트에서는 사진 없는 칸을 숨긴다
   if (src) {
     return (
-      <div className={`relative overflow-hidden rounded-lg bg-line ${className}`}>
+      <div className={`relative overflow-hidden rounded-sm bg-line ${className}`}>
         <Image src={src} alt={label} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     );
   }
   return (
-    <div className={`flex items-center justify-center rounded-lg bg-gradient-to-br from-line to-[#c8c5bf] text-sm text-giwa/70 ${className}`}>
+    <div className={`flex items-center justify-center rounded-sm bg-gradient-to-br from-line to-[#c8c5bf] text-sm text-giwa/70 ${className}`}>
       {label} (사진 자리)
     </div>
   );

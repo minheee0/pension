@@ -10,7 +10,7 @@ export function PageShell({ title, lead, wide = false, children }: {
 }) {
   return (
     <div className={`mx-auto ${wide ? "max-w-5xl" : "max-w-3xl"} px-5 py-16`}>
-      <h1 className="font-serif text-4xl font-bold text-wood">{title}</h1>
+      <h1 className="font-serif text-4xl font-normal text-wood">{title}</h1>
       {lead && <p className="mt-2 text-giwa">{lead}</p>}
       {children}
     </div>
@@ -21,7 +21,7 @@ export function PageShell({ title, lead, wide = false, children }: {
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="font-serif text-2xl font-bold">{title}</h2>
+      <h2 className="font-serif text-2xl font-normal">{title}</h2>
       <div className="mt-3 space-y-3 text-giwa">{children}</div>
     </section>
   );

@@ -18,8 +18,8 @@ export default async function PayFail({ searchParams }: { searchParams: Promise<
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="font-serif text-4xl font-bold text-wood">결제가 완료되지 않았습니다</h1>
-      <div className="mt-8 max-w-lg rounded-lg border border-line bg-white p-6">
+      <h1 className="font-serif text-4xl font-normal text-wood">결제가 완료되지 않았습니다</h1>
+      <div className="mt-8 max-w-lg rounded-sm border border-line bg-white p-6">
         <p>{FRIENDLY[code] ?? str("message") ?? "결제를 완료하지 못했습니다."}</p>
         {no ? (
           <>

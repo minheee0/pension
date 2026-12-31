@@ -100,7 +100,7 @@ export default async function Terms() {
           <li>이용자는 사이트의 ‘예약 조회’에서 예약번호와 휴대폰 번호로 본인 확인을 한 뒤 예약을 취소할 수 있습니다. 이용이 시작된 이후의 예약은 온라인으로 취소할 수 없으며 문의해 주셔야 합니다.</li>
           <li>환불 금액은 체크인 날짜를 기준으로 취소 시점에 따라 아래 표의 비율로 계산합니다. 예약 당시 안내된 환불 규정이 그 예약에 적용되며, 이후 규정이 바뀌어도 이미 확정된 예약에는 영향이 없습니다.</li>
         </Ol>
-        <div className="rounded-lg border border-line bg-white/60 p-4">
+        <div className="rounded-sm border border-line bg-white/60 p-4">
           {view ? <RefundTable view={view} /> : <p className="text-giwa">환불 규정을 불러오지 못했습니다. 이용안내 페이지에서 확인해 주세요.</p>}
         </div>
         <Ol>

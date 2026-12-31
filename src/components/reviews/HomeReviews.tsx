@@ -16,7 +16,7 @@ export default async function HomeReviews() {
   return (
     <section className="mx-auto mt-20 max-w-5xl px-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 className="font-serif text-3xl font-bold text-wood">머문 분들의 이야기</h2>
+        <h2 className="font-serif text-3xl font-normal text-wood">머문 분들의 이야기</h2>
         {data && data.summary.count > 0 && <Link href="/reviews" className={`text-sm ${textLink}`}>후기 {data.summary.count}개 모두 보기 →</Link>}
       </div>
       {data && data.summary.count > 0 ? (

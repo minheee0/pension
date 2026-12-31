@@ -6,9 +6,9 @@ type Summary = Awaited<ReturnType<typeof reviewSummary>>;
 export default function ReviewSummaryCard({ s }: { s: Summary }) {
   if (s.count === 0) return null;
   return (
-    <div className="grid gap-6 rounded-lg border border-line bg-white/70 p-5 md:grid-cols-[10rem_1fr_1fr]">
+    <div className="grid gap-6 rounded-sm border border-line bg-white/70 p-5 md:grid-cols-[10rem_1fr_1fr]">
       <div className="text-center">
-        <div className="font-serif text-5xl font-bold text-wood">{s.average.toFixed(1)}</div>
+        <div className="font-serif text-5xl font-normal text-wood">{s.average.toFixed(1)}</div>
         <Stars value={s.average} className="text-xl" />
         <div className="mt-1 text-xs text-giwa">후기 {s.count}개</div>
       </div>

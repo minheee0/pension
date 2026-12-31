@@ -11,7 +11,7 @@ export default function ReviewList({ reviews, isAdmin = false, compact = false }
   return (
     <ul className="space-y-4">
       {reviews.map((r) => (
-        <li key={r.id} className="rounded-lg border border-line bg-white/70 p-5">
+        <li key={r.id} className="rounded-sm border border-line bg-white/70 p-5">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Stars value={r.rating} />
             <b>{r.author}</b>

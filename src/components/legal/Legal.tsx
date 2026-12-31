@@ -9,7 +9,7 @@ export function LegalShell({ title, version, toc, used, children }: {
   const missing = unresolvedPlaceholders(used);
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="font-serif text-4xl font-bold text-wood">{title}</h1>
+      <h1 className="font-serif text-4xl font-normal text-wood">{title}</h1>
       <p className="mt-2 text-sm text-giwa">버전 {version} · 시행일 {LEGAL.effectiveDate}</p>
 
       {(draft || missing.length > 0) && (
@@ -34,7 +34,7 @@ export function LegalShell({ title, version, toc, used, children }: {
 export function Sec({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="mt-10 scroll-mt-20">
-      <h2 className="font-serif text-xl font-bold text-wood">{title}</h2>
+      <h2 className="font-serif text-xl font-medium text-wood">{title}</h2>
       <div className="mt-2 space-y-2 text-[15px] leading-7">{children}</div>
     </section>
   );

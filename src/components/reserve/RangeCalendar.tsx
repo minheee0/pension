@@ -45,12 +45,12 @@ export default function RangeCalendar(p: Props) {
   const dates = Array.from({ length: count }, (_, i) => `${p.month}-${String(i + 1).padStart(2, "0")}`);
 
   return (
-    <div className="w-full max-w-md rounded-lg border border-line bg-white/60 p-4">   {/* 넓은 화면에서 칸이 지나치게 커지지 않게 */}
+    <div className="w-full max-w-md rounded-sm border border-line bg-white/60 p-4">   {/* 넓은 화면에서 칸이 지나치게 커지지 않게 */}
       <div className="mb-3 flex items-center justify-between">
         <button type="button" aria-label="이전 달" disabled={p.month <= p.minMonth}
           onClick={() => p.onMonth(shiftMonth(p.month, -1))}
           className="rounded px-3 py-1 hover:bg-line disabled:opacity-30">‹</button>
-        <div className="font-serif text-lg font-bold">{y}년 {m}월</div>
+        <div className="font-serif text-lg font-medium">{y}년 {m}월</div>
         <button type="button" aria-label="다음 달" onClick={() => p.onMonth(shiftMonth(p.month, 1))}
           className="rounded px-3 py-1 hover:bg-line">›</button>
       </div>

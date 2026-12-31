@@ -18,10 +18,10 @@ export default function About() {
 
       <Section title="이름에 담은 마음">
         {/* 이름 풀이: 無(없을 무) + 園(동산 원) */}
-        <div className="rounded-lg border border-line bg-white/60 p-6 text-center">
-          <p className="font-serif text-4xl font-bold text-ink">無園</p>
+        <div className="border-y border-line py-8 text-center">
+          <p className="font-serif text-4xl font-normal text-ink">無園</p>
           <p className="mt-1 text-sm tracking-[0.3em] text-giwa">MUWON</p>
-          <p className="mt-4 font-serif text-xl font-bold text-wood">고요함이 머무는 곳</p>
+          <p className="mt-4 font-serif text-xl font-medium text-wood">고요함이 머무는 곳</p>
         </div>
         <ul className="space-y-1">
           <li><b className="font-serif text-ink">無</b> (없을 무) · 번잡함과 속박이 없는</li>
@@ -41,8 +41,8 @@ export default function About() {
             ["조용한 휴식", "북적이는 숙소 대신 우리끼리만 머물고 싶을 때"],
             ["특별한 날", "생일, 기념일을 한옥에서 오붓하게"],
           ].map(([t, d]) => (
-            <li key={t} className="rounded-lg border border-line bg-white/60 p-4">
-              <p className="font-serif font-bold text-ink">{t}</p>
+            <li key={t} className="border-t border-line pt-4">
+              <p className="font-serif font-medium text-ink">{t}</p>
               <p className="mt-1 text-sm">{d}</p>
             </li>
           ))}

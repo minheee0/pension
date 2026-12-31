@@ -48,7 +48,7 @@ export default function Logo({ size = "sm", tone = "dark" }: { size?: "sm" | "lg
   return (
     <span className="inline-flex flex-col items-center leading-none">
       <RoofMark className="h-[15px] w-[52px]" roofClass={roof} postClass={post} />
-      <span className={`pl-[0.15em] font-serif text-2xl font-bold tracking-[0.15em] ${name}`}>{SITE.name}</span>
+      <span className={`pl-[0.15em] font-serif text-2xl font-normal tracking-[0.15em] ${name}`}>{SITE.name}</span>
     </span>
   );
 }

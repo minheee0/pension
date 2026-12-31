@@ -43,13 +43,13 @@ export default function ConfirmClient(p: { paymentKey: string; orderId: string; 
       .catch(() => setSt({ kind: "error", message: "네트워크 오류가 발생했습니다. 이 페이지를 새로고침해 주세요" }));
   }, [p.paymentKey, p.orderId, p.amount]);
 
-  const box = "mt-8 max-w-lg rounded-lg border border-line bg-white p-6";
+  const box = "mt-8 max-w-lg rounded-sm border border-line bg-white p-6";
   if (st.kind === "loading") return <div className={box}><p>결제를 확인하고 있습니다. 창을 닫지 말고 잠시만 기다려 주세요…</p></div>;
 
   if (st.kind === "waiting_deposit") {
     return (
       <div className={box}>
-        <h2 className="font-serif text-2xl font-bold text-wood">가상계좌가 발급되었습니다</h2>
+        <h2 className="font-serif text-2xl font-normal text-wood">가상계좌가 발급되었습니다</h2>
         <p className="mt-2 text-sm">입금이 확인되면 예약이 확정됩니다. 예약번호 <b className="tracking-wider">{st.booking.bookingNo}</b></p>
         <div className="mt-4"><AccountBox va={st.va} amount={st.amount} /></div>
         <p className="mt-4 text-sm text-giwa">입금 정보와 예약 상태는 언제든 예약 조회에서 다시 확인할 수 있습니다.</p>
@@ -61,7 +61,7 @@ export default function ConfirmClient(p: { paymentKey: string; orderId: string; 
   if (st.kind === "unavailable") {
     return (
       <div className={box}>
-        <h2 className="font-serif text-2xl font-bold">가상계좌를 발급하지 못했습니다</h2>
+        <h2 className="font-serif text-2xl font-normal">가상계좌를 발급하지 못했습니다</h2>
         <p className="mt-3">결제하시는 사이 선택하신 날짜를 다른 예약이 가져갔습니다. 발급된 계좌는 자동으로 닫혔으니 <b>입금하지 마세요.</b></p>
         <div className="mt-5"><Link href="/reserve" className={button("primary", "md")}>다른 날짜 보기</Link></div>
       </div>
@@ -72,7 +72,7 @@ export default function ConfirmClient(p: { paymentKey: string; orderId: string; 
     const b = st.booking;
     return (
       <div className={box}>
-        <h2 className="font-serif text-2xl font-bold text-wood">예약이 확정되었습니다</h2>
+        <h2 className="font-serif text-2xl font-normal text-wood">예약이 확정되었습니다</h2>
         <dl className="mt-4 space-y-1 text-sm">
           <div className="flex justify-between"><dt>예약번호</dt><dd className="font-bold tracking-wider">{b.bookingNo}</dd></div>
           <div className="flex justify-between"><dt>숙박</dt><dd>{b.checkIn} ~ {b.checkOut} ({b.nights}박)</dd></div>
@@ -89,7 +89,7 @@ export default function ConfirmClient(p: { paymentKey: string; orderId: string; 
   if (st.kind === "refunded") {
     return (
       <div className={box}>
-        <h2 className="font-serif text-2xl font-bold">예약을 완료하지 못했습니다</h2>
+        <h2 className="font-serif text-2xl font-normal">예약을 완료하지 못했습니다</h2>
         <p className="mt-3">
           {st.reason === "HOLD_LOST" ? "결제하시는 사이 선택하신 날짜가 다른 예약으로 확정되었습니다." : "예약을 확정할 수 없는 상태였습니다."}
         </p>
@@ -103,7 +103,7 @@ export default function ConfirmClient(p: { paymentKey: string; orderId: string; 
 
   return (
     <div className={box}>
-      <h2 className="font-serif text-2xl font-bold">{st.kind === "failed" ? "결제가 승인되지 않았습니다" : "결제 확인이 필요합니다"}</h2>
+      <h2 className="font-serif text-2xl font-normal">{st.kind === "failed" ? "결제가 승인되지 않았습니다" : "결제 확인이 필요합니다"}</h2>
       <p className="mt-3 text-red-800">{st.message}</p>
       <p className="mt-2 text-sm text-giwa">다시 시도하시거나, 결제되었는데 예약이 확인되지 않으면 문의해 주세요.</p>
       <div className="mt-5"><Link href="/reserve" className={button("primary", "md")}>예약 화면으로</Link></div>
