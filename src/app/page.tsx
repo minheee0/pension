@@ -13,7 +13,7 @@ export default function Home() {
     <>
       {/* 첫 화면 "흰 비단": 옅은 無園 워터마크 · 세로쓰기 한 줄 소개 · 이름 + 붉은 도장 (globals.css 의 .silk) */}
       <section className="silk relative isolate overflow-hidden">
-        <div className="relative mx-auto h-[470px] max-w-5xl px-5 md:h-[420px]">
+        <div className="relative mx-auto h-[600px] max-w-5xl px-5 md:h-[600px]">   {/* 첫 화면 높이: 폰·컴퓨터 600px (이전 470 / 420) */}
           {/* 워터마크: 폰은 세로로 크게 오른쪽에, 컴퓨터는 작게 이름 뒤에 겹친다 */}
           <span aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 -z-10 select-none font-serif text-[250px] font-bold leading-none text-ink/[0.04] md:right-16 md:top-auto md:bottom-[72px] md:text-[180px]">
             <span className="md:hidden">無<br />園</span><span className="hidden md:inline">無園</span>
@@ -25,7 +25,7 @@ export default function Home() {
 
           <h1 className="absolute bottom-[118px] right-7 flex items-end gap-2 md:bottom-[130px] md:right-24">
             <span className="pl-[0.18em] font-serif text-[46px] font-normal leading-none tracking-[0.18em] text-ink md:text-[64px]">{SITE.name}</span>
-            <span aria-hidden="true" className="mb-1 inline-flex h-[40px] w-[24px] items-center justify-center rounded-[2px] bg-[#9b3a2c] text-center font-serif text-[10px] font-bold leading-[1.25] text-[#fbf3ec] md:mb-1.5 md:h-[52px] md:w-[30px] md:text-[13px]">無<br />園</span>
+            <span aria-hidden="true" className="mb-1.5 inline-flex h-[22px] w-[22px] items-center justify-center rounded-[2px] bg-[#9b3a2c] text-center font-serif text-[8.5px] font-bold leading-[1.02] text-[#fbf3ec] md:mb-2 md:h-[26px] md:w-[26px] md:text-[10px]">無<br />園</span>
           </h1>
           <p className="absolute bottom-[94px] right-7 pl-[0.32em] font-serif text-[10.5px] font-light tracking-[0.32em] text-giwa md:bottom-[104px] md:right-24 md:text-xs">MUWON HANOK STAY</p>
 
