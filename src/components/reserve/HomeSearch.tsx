@@ -6,7 +6,8 @@ import RangeCalendar, { CalDay, addDays, fmtDate, shiftMonth } from "./RangeCale
 import { SITE } from "@/lib/site";
 import { button } from "@/lib/ui";
 
-const fieldCls = "mt-1 block w-full rounded border border-line bg-white px-3 py-2 text-left text-base";
+// 흰 비단 첫 화면에 맞춰 상자 대신 밑줄만 있는 가벼운 입력칸
+const fieldCls = "mt-1 block w-full border-0 border-b border-[#cfcbc5] bg-transparent px-0 py-2 text-left text-base text-ink focus:border-ink focus:outline-none";
 
 /**
  * 홈 화면 예약 상자. 브라우저 기본 날짜 선택기 대신 예약 화면과 같은 달력(예약 가능일·요금 표시)을 펼쳐서 고르게 한다.
@@ -68,26 +69,26 @@ export default function HomeSearch() {
   };
 
   return (
-    <div className="mt-10 rounded-xl bg-hanji p-4 text-ink">
-      <div className="grid gap-3 md:grid-cols-[1fr_1fr_7rem_auto]">
-        <div className="text-xs">체크인
+    <div className="text-ink">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-[1fr_1fr_7rem_auto] md:items-end md:gap-6">
+        <div className="text-xs text-giwa">체크인
           <button type="button" onClick={openCalendar} aria-expanded={open} className={fieldCls}>
             {checkIn ? fmtDate(checkIn) : <span className="text-giwa">날짜 선택</span>}
           </button>
         </div>
-        <div className="text-xs">체크아웃
+        <div className="text-xs text-giwa">체크아웃
           <button type="button" onClick={openCalendar} aria-expanded={open} className={fieldCls}>
             {checkOut ? fmtDate(checkOut) : <span className="text-giwa">{checkIn ? "체크아웃 선택" : "날짜 선택"}</span>}
           </button>
         </div>
-        <label className="text-xs">인원
+        <label className="col-span-2 text-xs text-giwa md:col-span-1">인원
           <select value={guests} onChange={(e) => setGuests(Number(e.target.value))} className={fieldCls}>
             {Array.from({ length: SITE.maxGuests }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>{n}명</option>
             ))}
           </select>
         </label>
-        <button type="button" onClick={go} className={`${button("primary", "md")} md:self-end`}>
+        <button type="button" onClick={go} className={`col-span-2 tracking-[0.1em] md:col-span-1 ${button("primary", "md")}`}>
           {checkIn && checkOut ? "예약하기" : "예약 가능일 보기"}
         </button>
       </div>

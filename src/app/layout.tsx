@@ -7,7 +7,7 @@ import ChromeGate from "@/components/ChromeGate";
 import DemoBanner from "@/components/DemoBanner";
 import { SITE } from "@/lib/site";
 
-const serif = Noto_Serif_KR({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-serif-kr" });
+const serif = Noto_Serif_KR({ subsets: ["latin"], weight: ["300", "400", "500", "700"], variable: "--font-serif-kr" });
 const sans = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans-kr" });
 
 export const metadata: Metadata = {

@@ -22,5 +22,15 @@
 
 body { background: var(--hanji); color: var(--ink); line-height: 1.75; }
 
+/* 홈 첫 화면 "흰 비단" 바탕: 부드러운 그림자를 여러 겹 겹쳐 천이 접힌 주름처럼 보이게 한다 (이미지 파일 없음) */
+.silk {
+  background-color: #fbfaf8;
+  background-image:
+    radial-gradient(120% 60% at 10% 85%, rgba(0, 0, 0, .07), transparent 55%),
+    radial-gradient(90% 50% at 85% 20%, rgba(0, 0, 0, .05), transparent 60%),
+    linear-gradient(115deg, transparent 30%, rgba(0, 0, 0, .045) 42%, transparent 52%, rgba(255, 255, 255, .9) 60%, transparent 70%),
+    linear-gradient(160deg, #fff 0%, transparent 40%, rgba(0, 0, 0, .035) 75%, transparent 100%);
+}
+
 /* 체크박스·라디오: 기본 13px 는 손가락으로 누르기 어려워 20px 로 키우고 사이트 색(목재)으로 맞춘다 */
 input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; flex-shrink: 0; accent-color: var(--wood); cursor: pointer; }
