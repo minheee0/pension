@@ -75,7 +75,7 @@ export function analyzeEnv(env: Env): Finding[] {
         if (user && !/@/.test(user)) add("warn", "SMTP_URL", "Gmail 아이디는 전체 주소(예: me@gmail.com)여야 합니다.");
       }
       if (u.hostname && !user.includes("@") && !/gmail/i.test(u.hostname)) add("warn", "SMTP_URL", "아이디가 이메일 주소 형태가 아닙니다. 서비스에 따라 전체 주소가 필요할 수 있습니다.");
-      if (!env.MAIL_FROM) add("error", "MAIL_FROM", "발신자가 비어 있습니다. 예: \"만복 <내계정@gmail.com>\"");
+      if (!env.MAIL_FROM) add("error", "MAIL_FROM", "발신자가 비어 있습니다. 예: \"무원 <내계정@gmail.com>\"");
       else if (/gmail\.com$/i.test(u.hostname)) {
         const addr = env.MAIL_FROM.match(/<([^>]+)>/)?.[1] ?? env.MAIL_FROM;
         if (user && addr.trim().toLowerCase() !== user.toLowerCase()) add("warn", "MAIL_FROM", "Gmail 은 보내는 주소를 로그인한 계정으로 바꿔서 보냅니다. MAIL_FROM 의 주소를 SMTP 아이디와 같게 하세요.");

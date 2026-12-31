@@ -19,9 +19,9 @@ export function RoofMark({ className = "", roofClass = "text-giwa", postClass = 
 }
 
 /**
- * 만복 로고 (지붕 + 이름 [+ 영문]).
+ * 무원 로고 (지붕 + 이름 [+ 영문]).
  *  - size="sm": 헤더·바닥글용 (영문 생략)
- *  - size="lg": 홈 첫 화면용 (MANBOK HANOK STAY 포함)
+ *  - size="lg": 홈 첫 화면용 (MUWON HANOK STAY 포함)
  * 글자의 tracking 만큼 왼쪽을 채워(pl) 지붕 가운데에 오게 한다.
  */
 export default function Logo({ size = "sm", tone = "dark" }: { size?: "sm" | "lg"; tone?: "dark" | "light" }) {
@@ -39,8 +39,8 @@ export default function Logo({ size = "sm", tone = "dark" }: { size?: "sm" | "lg
     return (
       <span className="inline-flex flex-col items-center">
         <RoofMark className="h-10 w-36 md:h-14 md:w-48" roofClass={roof} postClass={post} />{/* 지붕 크기 */}
-        <span className={`-mt-1 pl-[0.2em] font-serif text-[42px] font-bold tracking-[0.2em] md:text-6xl ${name}`}>{SITE.name}</span>{/* "만복" 글자 크기 */}
-        <span className={`mt-2 pl-[0.4em] font-serif text-[11px] tracking-[0.4em] md:text-[13px] ${sub}`}>MANBOK HANOK STAY</span>{/* 영문 크기 */}
+        <span className={`-mt-1 pl-[0.2em] font-serif text-[42px] font-bold tracking-[0.2em] md:text-6xl ${name}`}>{SITE.name}</span>{/* 이름(SITE.name) 글자 크기 */}
+        <span className={`mt-2 pl-[0.4em] font-serif text-[11px] tracking-[0.4em] md:text-[13px] ${sub}`}>MUWON HANOK STAY</span>{/* 영문 크기 */}
       </span>
     );
   }

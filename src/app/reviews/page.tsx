@@ -7,8 +7,9 @@ import { PageShell } from "@/components/PageLayout";
 import ReviewList from "@/components/reviews/ReviewList";
 import ReviewSummaryCard from "@/components/reviews/ReviewSummary";
 import { textLink } from "@/lib/ui";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "후기", description: "만복에 머문 분들의 이야기" };
+export const metadata: Metadata = { title: "후기", description: `${SITE.name}에 머문 분들의 이야기` };
 export const dynamic = "force-dynamic";
 const PAGE = 10;
 
